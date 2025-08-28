@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog Implanturi Dentare</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f1f1f1;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background-color: #2e7d32;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    main {
+        max-width: 1000px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+    input, select, button {
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background-color: #2e7d32;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    .implant {
+        background-color: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+    }
+    .implant h3 {
+        margin: 0;
+    }
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    @media(max-width:600px){
+        .controls {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Catalog Implanturi Dentare</h1>
+</header>
+
+<main>
+    <div class="controls">
+        <input type="text" id="searchName" placeholder="Caută implant după nume">
+        <select id="filterMaterial">
+            <option value="">Toate materialele</option>
+            <option value="Titan">Titan</option>
+            <option value="Zirconiu">Zirconiu</option>
+        </select>
+        <select id="filterSupplier">
+            <option value="">Toți furnizorii</option>
+            <option value="DentTech">DentTech</option>
+            <option value="SmilePro">SmilePro</option>
+            <option value="MedDent">MedDent</option>
+        </select>
+        <button onclick="filterImplants()">Filtrează</button>
+    </div>
+
+    <h2>Adaugă Implant Nou</h2>
+    <div class="controls">
+        <input type="text" id="newName" placeholder="Nume implant">
+        <input type="text" id="newSupplier" placeholder="Furnizor">
+        <input type="text" id="newMaterial" placeholder="Material">
+        <button onclick="addImplant()">Adaugă</button>
+    </div>
+
+    <div id="results"></div>
+</main>
+
+<script>
+let implants = [
+    {name: "Implant Alpha", supplier: "DentTech", material: "Titan"},
+    {name: "Implant Beta", supplier: "SmilePro", material: "Zirconiu"},
+    {name: "Implant Gamma", supplier: "MedDent", material: "Titan"}
+];
+
+function displayImplants(list) {
+    const results = document.getElementById('results');
+    results.innerHTML = '';
+    list.forEach((implant, index) => {
+        const div = document.createElement('div');
+        div.className = 'implant';
+        div.innerHTML = `<h3>${implant.name}</h3>
+                         <p>Furnizor: ${implant.supplier}</p>
+                         <p>Material: ${implant.material}</p>
+                         <button onclick="deleteImplant(${index})">Șterge</button>`;
+        results.appendChild(div);
+    });
+}
+
+// Filtrare
+function filterImplants() {
+    const name = document.getElementById('searchName').value.toLowerCase();
+    const material = document.getElementById('filterMaterial').value;
+    const supplier = document.getElementById('filterSupplier').value;
+
+    const filtered = implants.filter(implant => {
+        return (implant.name.toLowerCase().includes(name)) &&
+               (material === '' || implant.material === material) &&
+               (supplier === '' || implant.supplier === supplier);
+    });
+
+    displayImplants(filtered);
+}
+
+// Adaugare implant
+function addImplant() {
+    const name = document.getElementById('newName').value.trim();
+    const supplier = document.getElementById('newSupplier').value.trim();
+    const material = document.getElementById('newMaterial').value.trim();
+    if(name && supplier && material){
+        implants.push({name, supplier, material});
+        displayImplants(implants);
+        document.getElementById('newName').value = '';
+        document.getElementById('newSupplier').value = '';
+        document.getElementById('newMaterial').value = '';
+    } else {
+        alert("Completează toate câmpurile!");
+    }
+}
+
+// Ștergere implant
+function deleteImplant(index) {
+    implants.splice(index, 1);
+    displayImplants(implants);
+}
+
+// Initializare
+displayImplants(implants);
+</script>
+
+</body>
+</html>
